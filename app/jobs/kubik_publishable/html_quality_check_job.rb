@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module KubikPublishable
-  class HtmlQualityCheckJob < ApplicationJob
+  class HTMLQualityCheckJob < ApplicationJob
     def perform(class_name, record_id)
       record = class_name.constantize.find_by(id: record_id)
       return unless record
@@ -22,4 +22,7 @@ module KubikPublishable
       record.send(:html_quality_checks_enabled_for_model?)
     end
   end
+
+  # Zeitwerk name on apps without `HTML` acronym inflection.
+  HtmlQualityCheckJob = HTMLQualityCheckJob unless const_defined?(:HtmlQualityCheckJob)
 end

@@ -47,8 +47,15 @@ module Kubik
           next
         end
 
-        report = Kubik::HtmlQuality.run!(resource)
-        resource.update_column(report_column, report)
+        if defined?(Kubik::Reporting::Runner) &&
+           resource.class.respond_to?(:kubik_content_checks_enabled?) &&
+           resource.class.kubik_content_checks_enabled?
+          Kubik::Reporting::Runner.run!(resource, host: request.base_url)
+          report = resource.reload.public_send(report_column)
+        else
+          report = Kubik::HtmlQuality.run!(resource)
+          resource.update_column(report_column, report)
+        end
 
         respond_to do |format|
           format.html do

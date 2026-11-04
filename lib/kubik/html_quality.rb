@@ -9,8 +9,8 @@ module Kubik
       raise ArgumentError, "html_quality_renderer is not configured" unless renderer
 
       html = renderer.call(record)
-      result = Kubik::HtmlLint.call(html)
-      findings = serialize_findings(result[:parse_findings])
+      result = Kubik::HtmlValidator.call(html)
+      findings = serialize_findings(result[:findings])
 
       {
         checked_at: Time.current.iso8601,

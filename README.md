@@ -21,7 +21,7 @@ class Page < ApplicationRecord
 end
 ```
 
-Register admin publish actions via `Kubik::PublishableAdminAction`. `Kubik::HtmlLint` reports HTML5 parse validity only (malformed markup). On-page SEO checks live in `kubik_metatagable` (`Kubik::Reporting::SeoReport`).
+Register admin publish actions via `Kubik::PublishableAdminAction`. HTML validity uses the [Nu Html Checker](https://github.com/validator/validator/) when `VNU_JAR_PATH` or `VNU_VALIDATOR_URL` is available, otherwise `Kubik::HtmlLint` (Nokogiri HTML5 parse errors). On-page SEO checks live in `kubik_metatagable` (`Kubik::Reporting::SeoReport`).
 
 ### HTML quality (optional)
 

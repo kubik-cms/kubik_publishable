@@ -16,26 +16,41 @@
   <% if findings.empty? && checked_at.present? %>
     <p class="kubik-reporting-detail__ok">No HTML validity issues detected.</p>
   <% elsif findings.any? %>
-    <table class="index_table">
-      <thead>
-        <tr>
-          <th>Code</th>
-          <th>Severity</th>
-          <th>Line</th>
-          <th>Message</th>
-        </tr>
-      </thead>
-      <tbody>
-        <% findings.each do |finding| %>
-          <tr>
-            <td><%= finding["code"] || finding[:code] %></td>
-            <td><%= finding["severity"] || finding[:severity] %></td>
-            <td><%= finding["line"] || finding[:line] %></td>
-            <td><%= finding["message"] || finding[:message] %></td>
-          </tr>
-        <% end %>
-      </tbody>
-    </table>
+    <ul class="kubik-reporting-linters kubik-html-quality-panel__findings" role="list">
+      <% findings.each do |finding| %>
+        <% severity = (finding["severity"] || finding[:severity]).to_s %>
+        <% indicator = case severity
+                       when "error" then "red"
+                       when "warning" then "amber"
+                       else "unknown"
+                       end %>
+        <% line = finding["line"] || finding[:line] %>
+        <% code = finding["code"] || finding[:code] %>
+        <% message = finding["message"] || finding[:message] %>
+        <li class="kubik-reporting-linters__item">
+          <span class="kubik-reporting-indicator kubik-reporting-indicator--<%= indicator %>"
+                aria-hidden="true"></span>
+          <div class="kubik-reporting-linters__content">
+            <span class="kubik-reporting-linters__label">
+              <% if line.present? %>
+                <span class="kubik-html-quality-panel__line">Line <%= line %></span>
+              <% end %>
+              <% if code.present? %>
+                <code class="kubik-html-quality-panel__code"><%= code %></code>
+              <% end %>
+              <% if severity.present? %>
+                <span class="kubik-html-quality-panel__severity kubik-html-quality-panel__severity--<%= indicator %>">
+                  <%= severity.humanize %>
+                </span>
+              <% end %>
+            </span>
+            <% if message.present? %>
+              <span class="kubik-reporting-linters__message"><%= message %></span>
+            <% end %>
+          </div>
+        </li>
+      <% end %>
+    </ul>
   <% end %>
 
   <% if run_check_path.present? %>
@@ -43,8 +58,8 @@
       <%= button_to "Run check again",
                     run_check_path,
                     method: :post,
-                    class: "button",
-                    form: { data: { turbo_frame: "kubik_offcanvas_frame" } } %>
+                    class: "kubik-html-quality-panel__run-check",
+                    form: { data: { turbo_frame: "kubik_offcanvas_frame" }, class: "kubik-html-quality-panel__run-check-form" } %>
     </p>
   <% end %>
 </div>

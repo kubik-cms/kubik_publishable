@@ -34,6 +34,8 @@ module Kubik
   require "kubik/publishable"
   require "kubik/publishable_admin_action"
   require "kubik/html_lint"
+  require "kubik/vnu_validator"
+  require "kubik/html_validator"
   require "kubik/html_quality"
   require "kubik/html_quality_checkable"
   require "kubik/html_quality_admin_action"

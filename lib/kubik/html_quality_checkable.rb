@@ -11,6 +11,7 @@ module Kubik
     private
 
     def skip_html_quality_check_enqueue?
+      return true if self.class.included_modules.include?(Kubik::ContentChecksCheckable)
       return true if Rails.env.test?
       return true unless html_quality_checks_enabled_for_model?
 
@@ -18,7 +19,13 @@ module Kubik
     end
 
     def enqueue_html_quality_check
-      KubikPublishable::HtmlQualityCheckJob.perform_now(self.class.name, id)
+      if defined?(KubikMetatagable::ContentChecksJob) &&
+         self.class.included_modules.include?(Kubik::ContentChecksCheckable) &&
+         self.class.kubik_content_checks_enabled?
+        KubikMetatagable::ContentChecksJob.perform_later(self.class.name, id)
+      else
+        KubikPublishable::HTMLQualityCheckJob.perform_later(self.class.name, id)
+      end
     end
 
     def html_quality_checks_enabled_for_model?
