@@ -1,5 +1,11 @@
 ## [Unreleased]
 
+## [0.3.3] - 2025-12-16
+
+### Added
+
+- `Kubik::ClearBlankFriendlyIdSlug`, included automatically with `Kubik::Publishable`, so blank ActiveAdmin slug params do not violate unique indexes before FriendlyId generates a slug.
+
 ## [0.3.2] - 2026-11-04
 
 ### Added

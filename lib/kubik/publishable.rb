@@ -4,6 +4,10 @@ module Kubik
   module Publishable
     extend ActiveSupport::Concern
 
+    included do
+      include Kubik::ClearBlankFriendlyIdSlug
+    end
+
     class_methods do
       attr_reader :kubik_publishable_opts
 

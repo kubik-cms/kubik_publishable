@@ -21,6 +21,8 @@ class Page < ApplicationRecord
 end
 ```
 
+`Kubik::Publishable` also includes `Kubik::ClearBlankFriendlyIdSlug` (normalizes `slug: ""` from admin forms before FriendlyId runs).
+
 Register admin publish actions via `Kubik::PublishableAdminAction`. HTML validity uses the [Nu Html Checker](https://github.com/validator/validator/) when `VNU_JAR_PATH` or `VNU_VALIDATOR_URL` is available, otherwise `Kubik::HtmlLint` (Nokogiri HTML5 parse errors). On-page SEO checks live in `kubik_metatagable` (`Kubik::Reporting::SeoReport`).
 
 ### HTML quality (optional)

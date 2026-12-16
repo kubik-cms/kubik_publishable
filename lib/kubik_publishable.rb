@@ -31,6 +31,7 @@ module KubikPublishable
 end
 
 module Kubik
+  require "kubik/clear_blank_friendly_id_slug"
   require "kubik/publishable"
   require "kubik/publishable_admin_action"
   require "kubik/html_lint"
